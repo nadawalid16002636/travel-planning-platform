@@ -16,6 +16,7 @@ import { ProviderParamsDto } from './dto/provider-params.dto.js';
 import { ProvidersService } from './providers.service.js';
 import { AdminBookingsService } from './admin-bookings.service.js';
 import { ListAccountsDto } from './dto/list-accounts.dto.js';
+import { ListProvidersDto } from './dto/list-providers.dto.js';
 import { SuspendAccountDto } from './dto/suspend-account.dto.js';
 
 @ApiTags('Admin')
@@ -124,6 +125,14 @@ export class AdminController {
   @ApiErrors(400)
   async auditLogs(@Query() q: PaginationQueryDto) {
     const { data, total } = await this.audit.list(q.page, q.limit);
+    return paginate(data, total, q);
+  }
+
+  @Get('providers')
+  @ApiOperation({ summary: 'ACC-15, GEN-05: list airlines or hotels with their status, including deactivated ones' })
+  @ApiErrors(400)
+  async listProviders(@Query() q: ListProvidersDto) {
+    const { data, total } = await this.providers.list(q.type, q.page, q.limit, q.search);
     return paginate(data, total, q);
   }
 
