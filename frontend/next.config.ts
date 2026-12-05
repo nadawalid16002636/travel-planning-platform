@@ -19,10 +19,13 @@ const nextConfig: NextConfig = {
       "flight-bookings/:path*",
       "payments",
       "payments/:id/retry",
-    ].map((path) => ({
-      source: "/travel-api/" + path,
-      destination: backend + "/" + path,
-    }));
+    ]
+      .map((path) => ({
+        source: "/travel-api/" + path,
+        destination: backend + "/" + path,
+      }))
+      // every other browser API call: same origin, forwarded to the NestJS backend
+      .concat({ source: "/api/:path*", destination: backend + "/:path*" });
   },
 };
 

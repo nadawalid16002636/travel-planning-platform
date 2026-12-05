@@ -1,5 +1,8 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000/api';
+/**
+ * Browser calls go to the frontend's own origin; next.config.ts rewrites /api/* to the backend
+ * (BACKEND_API_URL). The session cookies are then first-party and no CORS is involved.
+ */
+export const API_BASE_URL = '/api';
 
 export class ApiError extends Error {
   constructor(

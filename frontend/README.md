@@ -13,7 +13,9 @@ Next.js App Router frontend for the travel platform.
    npm run dev -- --port 3001
    ```
 
-The backend's `FRONTEND_URL` must allow `http://localhost:3001` with credentials.
+The browser only talks to the frontend: `/api/*` is forwarded to `BACKEND_API_URL` by
+`next.config.ts`, so the session cookies are first-party. The backend's `FRONTEND_URL`
+should still be `http://localhost:3001`.
 Do not put Stripe secret keys, database credentials, or other server secrets in
 this app. The API uses the backend's httpOnly session cookies.
 
@@ -41,7 +43,9 @@ npm.cmd ci
 npm.cmd run dev -- --port 3001
 ```
 
-The backend's `FRONTEND_URL` must allow `http://localhost:3001` with credentials.
+The browser only talks to the frontend: `/api/*` is forwarded to `BACKEND_API_URL` by
+`next.config.ts`, so the session cookies are first-party. The backend's `FRONTEND_URL`
+should still be `http://localhost:3001`.
 Set `BACKEND_API_URL` in `.env.local` if the backend is not at
 `http://localhost:3000/api`; flight requests use same-origin `/travel-api`
 rewrites, while the hotel API uses `NEXT_PUBLIC_API_BASE_URL`.
