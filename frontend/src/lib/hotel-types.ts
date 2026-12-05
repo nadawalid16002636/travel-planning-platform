@@ -5,6 +5,15 @@ export interface User {
   lastName: string;
   name: string;
   role: string;
+  status?: string;
+  phone?: string;
+  nationality?: string;
+  dateOfBirth?: string;
+  preferences?: { currency?: string; language?: string };
+  providerType?: 'airline' | 'hotel';
+  providerId?: string;
+  mustChangePassword?: boolean;
+  createdAt?: string;
 }
 
 export interface HotelPolicy {

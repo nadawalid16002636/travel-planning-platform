@@ -5,13 +5,15 @@ export class ApiError extends Error {
   constructor(
     message: string,
     readonly status: number,
+    /** Backend error code, e.g. PASSWORD_CHANGE_REQUIRED (ACC-07a). */
+    readonly code?: string,
   ) {
     super(message);
     this.name = 'ApiError';
   }
 }
 
-function messageFromBody(body: unknown): string {
+export function messageFromBody(body: unknown): string {
   if (typeof body === 'string') return body;
   if (typeof body !== 'object' || body === null) return 'The request failed.';
 
@@ -46,9 +48,14 @@ export async function api<T>(
   }
 
   if (!response.ok) {
-    throw new ApiError(messageFromBody(body), response.status);
+    throw new ApiError(messageFromBody(body), response.status, codeFromBody(body));
   }
   return body as T;
+}
+
+export function codeFromBody(body: unknown): string | undefined {
+  if (typeof body !== 'object' || body === null || !('code' in body)) return undefined;
+  return typeof body.code === 'string' ? body.code : undefined;
 }
 
 export function errorMessage(error: unknown): string {
