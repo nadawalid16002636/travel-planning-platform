@@ -126,6 +126,7 @@ function SiteHeader() {
             Find a stay
           </Link>
           <Link href="/flights">Find a flight</Link>
+          <Link href="/blog">Blog</Link>
           {user && (
             <Link href="/my-reservations">
               My reservations
@@ -163,6 +164,7 @@ function SiteHeader() {
         <nav className="mobile-nav" aria-label="Mobile navigation">
           <Link href="/hotels" onClick={() => setMenuOpen(false)}>Find a stay</Link>
           <Link href="/flights" onClick={() => setMenuOpen(false)}>Find a flight</Link>
+          <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
           {user ? (
             <>
               <Link href="/my-reservations" onClick={() => setMenuOpen(false)}>My reservations</Link>

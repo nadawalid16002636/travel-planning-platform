@@ -439,3 +439,19 @@ forms, policy acceptance, Stripe Elements, booking history, refund preview,
 cancellation, and PDF download. Verified the browser flow with a local fixture
 and ran the P2 and payments backend test suites.
 ================================================
+
+================================================
+Date: 2026-12-06
+Student: Hamza (P6, blog and community frontend)
+Tool: Claude
+Related Requirement: BLG-01..BLG-10, BLG-12, BLG-13, GEN-09, ACC-10 (Milestone 2 frontend)
+Prompt:
+Build the blog pages in the Next.js frontend using the existing API client, auth context and styles: post list
+with search and tag filter, post page with likes, comments and reporting, author page, my posts with drafts,
+and an editor for create/edit with tags, images and attaching an itinerary. Match the backend response shapes.
+How the output was used:
+Added frontend/src/app/blog/* and frontend/src/lib/blog.ts and a Blog link in the header. Checked with the
+project's TypeScript and ESLint configs, then tested each page in the browser against the running API with a
+@test.local account (create, draft, publish, search, like, comment, attach itinerary, image upload, guest view),
+and deleted the test content afterwards.
+================================================
