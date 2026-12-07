@@ -31,6 +31,13 @@ this app. The API uses the backend's httpOnly session cookies.
 - `/flights/[id]` — flight details, cabin fares and baggage policies
 - `/flights/checkout` — hold, passenger details, payment and booking confirmation
 - `/flights/bookings` — flight booking history and cancellation/refund preview
+- `/itineraries` — my itineraries (Dynamic SSR, private)
+- `/itineraries/new` — create an itinerary
+- `/itineraries/[id]` — editor: days, reorder, activities and photos, budget, transport costs, linked flights, PDF export
+- `/itineraries/[id]/budget` — budget summary converted to the display currency (FXRatesAPI via the backend)
+- `/itineraries/[id]/travel` — flight and hotel search from the itinerary's days
+- `/itineraries/explore` — public itinerary search (Dynamic SSR)
+- `/itineraries/public/[id]` — public itinerary (ISR, revalidates every 60 s) with clone
 
 Registration and the wider profile/settings experience belong to the shared P1
 frontend foundation and can be integrated without changing the P3 API client.

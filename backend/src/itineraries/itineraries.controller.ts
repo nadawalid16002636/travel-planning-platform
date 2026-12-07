@@ -331,16 +331,17 @@ export class ItinerariesController {
   @ApiOperation({ summary: 'ITN-12: Remove an image from an activity' })
   @ApiParam({ name: 'dayOrder', description: 'Positive 1-based day number.', schema: { type: 'integer', minimum: 1 } })
   @ApiParam({ name: 'activityId', description: 'Generated MongoDB activity subdocument ID.' })
-  @ApiParam({ name: 'imageId', description: 'Upload ObjectId returned when the image was attached.' })
+  @ApiParam({ name: 'imageId', description: 'Upload ObjectId returned when the image was attached, or the stored filename at the end of the image URL.' })
   @ApiOkResponse({ description: 'Deletion confirmation plus the updated itinerary.' })
   @ApiErrors(400, 401, 403, [404, 'Itinerary, day, activity, or image not found'])
   removeActivityImage(
     @Param('id', ParseObjectIdPipe) id: string,
     @Param('dayOrder', ParseIntPipe) dayOrder: number,
     @Param('activityId', ParseObjectIdPipe) activityId: string,
-    @Param('imageId', ParseObjectIdPipe) imageId: string,
+    @Param('imageId') imageId: string,
     @CurrentUser() user: JwtUser,
   ) {
+    if (!/^([a-f0-9]{24}|[a-f0-9]{32}\.(jpg|png))$/i.test(imageId)) throw new BadRequestException('Invalid image id');
     return this.itinerariesService.removeActivityImage(id, dayOrder, activityId, imageId, user);
   }
 
