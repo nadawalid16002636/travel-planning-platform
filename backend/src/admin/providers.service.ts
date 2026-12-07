@@ -48,6 +48,34 @@ export class ProvidersService {
     return { id: String(provider._id), type, name: provider.name, active: this.isActive(type, provider) };
   }
 
+  /** ACC-15: every airline or hotel, active or not, newest name order, for the admin console. */
+  async list(type: ProviderType, page: number, limit: number, search?: string) {
+    const model = this.providerModel(type);
+    const filter: Record<string, unknown> = {};
+    if (search?.trim()) {
+      const rx = new RegExp(search.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      filter.$or = type === 'airline' ? [{ name: rx }, { code: rx }] : [{ name: rx }, { city: rx }];
+    }
+    const [docs, total] = await Promise.all([
+      model
+        .find(filter)
+        .sort({ name: 1, _id: 1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean<Record<string, any>[]>(),
+      model.countDocuments(filter),
+    ]);
+    const data = docs.map((doc) => ({
+      id: String(doc._id),
+      type,
+      name: doc.name as string,
+      code: type === 'airline' ? (doc.code as string) : undefined,
+      location: type === 'airline' ? (doc.country as string) : [doc.city, doc.country].filter(Boolean).join(', '),
+      active: this.isActive(type, doc),
+    }));
+    return { data, total };
+  }
+
   /** User ids with upcoming Confirmed bookings at this provider (to notify them, ACC-15). */
   async upcomingCustomerIds(type: ProviderType, id: string): Promise<string[]> {
     const now = new Date();

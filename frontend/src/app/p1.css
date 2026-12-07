@@ -1,0 +1,295 @@
+/* P1: accounts, registration and the admin console. Uses the shared tokens from globals.css. */
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.check-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.check-line input {
+  margin-top: 3px;
+}
+
+.notice {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #f1dfb7;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #7a5a22;
+  font-size: 13px;
+}
+
+.notice-success {
+  border-color: #cfe5d5;
+  background: #f1f9f3;
+  color: var(--success);
+}
+
+.account-layout {
+  display: grid;
+  margin: 34px 0 60px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+}
+
+.side-nav {
+  display: grid;
+  padding: 10px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  position: sticky;
+  top: 90px;
+}
+
+.side-nav-title {
+  margin: 6px 10px 8px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.side-nav a {
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.side-nav a:hover,
+.side-nav a[aria-current='page'] {
+  background: var(--sand);
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.panel + .panel {
+  margin-top: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 4px;
+  color: var(--green-dark);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.panel-lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.danger-panel {
+  border-color: #f0d7d2;
+}
+
+.danger-panel h2 {
+  color: var(--danger);
+}
+
+.button-danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+.console-title {
+  margin: 0 0 4px;
+  color: var(--green-dark);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.stat-grid {
+  display: grid;
+  margin: 20px 0;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  display: grid;
+  padding: 18px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+}
+
+.stat-card strong {
+  color: var(--green-dark);
+  font-size: 28px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  align-items: end;
+  gap: 10px;
+}
+
+.filter-bar .control-label {
+  min-width: 150px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #f7f8f4;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cell-main {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cell-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
+.status-pill.active,
+.status-pill.confirmed,
+.status-pill.completed {
+  background: #e6f3ea;
+  color: var(--success);
+}
+
+.status-pill.suspended,
+.status-pill.inactive,
+.status-pill.deactivated {
+  background: #faece8;
+  color: #9c4a3e;
+}
+
+.temp-password {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--sand);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  user-select: all;
+}
+
+.pager {
+  display: flex;
+  margin-top: 14px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.not-allowed {
+  display: grid;
+  min-height: 55vh;
+  padding: 40px 20px;
+  place-items: center;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-nav {
+    position: static;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+a.header-greeting {
+  text-decoration: none;
+}
+
+a.header-greeting:hover {
+  color: var(--green-dark);
+}

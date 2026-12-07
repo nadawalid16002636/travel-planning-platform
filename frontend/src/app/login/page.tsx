@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/app-shell';
 import { api, errorMessage } from '@/lib/api';
 import type { User } from '@/lib/hotel-types';
+import { homeFor, safeNext } from '@/lib/roles';
 import type { FormEvent } from 'react';
 
 export default function LoginPage() {
@@ -17,7 +18,7 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    if (!loading && user) router.replace('/my-reservations');
+    if (!loading && user) router.replace(homeFor(user));
   }, [loading, user, router]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -30,8 +31,10 @@ export default function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       signIn(result.user);
-      const next = new URLSearchParams(window.location.search).get('next');
-      router.replace(next?.startsWith('/') ? next : '/my-reservations');
+      // ACC-07a: a pending password change wins over ?next=; staff go to their dashboard.
+      const next = safeNext(new URLSearchParams(window.location.search).get('next'));
+      router.replace(result.user.mustChangePassword || !next ? homeFor(result.user) : next);
+      router.refresh();
     } catch (cause) {
       setError(errorMessage(cause));
     } finally {
@@ -74,7 +77,7 @@ export default function LoginPage() {
           </button>
         </form>
         <p className="form-note" style={{ marginTop: 18 }}>
-          New to Tripwise? Account registration is available through the team account service.
+          New to Tripwise? <Link href="/register">Create an account</Link>
         </p>
         <Link className="button-link" href="/hotels">Continue exploring stays</Link>
       </section>
