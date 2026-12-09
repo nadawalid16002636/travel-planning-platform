@@ -10,6 +10,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { NotificationBell } from '@/components/p4/notification-bell';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import type { User } from '@/lib/hotel-types';
 import { CHANGE_PASSWORD_PATH, homeFor, ROLE } from '@/lib/roles';
@@ -148,6 +149,7 @@ function SiteHeader() {
             <span className="header-skeleton" aria-label="Checking session" />
           ) : user ? (
             <>
+              <NotificationBell />
               <Link className="header-greeting" href="/account">
                 Hello, {user.firstName}
               </Link>
@@ -189,6 +191,7 @@ function SiteHeader() {
                   {dashboardLabel(user.role)}
                 </Link>
               )}
+              <Link href="/notifications" onClick={() => setMenuOpen(false)}>Notifications</Link>
               <Link href="/account" onClick={() => setMenuOpen(false)}>My account</Link>
               <button onClick={handleSignOut}>Sign out</button>
             </>

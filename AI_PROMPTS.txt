@@ -450,3 +450,15 @@ Claude reviewed the frontend on develop and built the P1 pages (registration, ac
 password change, route protection, admin console) plus an admin providers endpoint. I tested every flow live
 in the browser against our Atlas database and reviewed the code before committing.
 =========================================================================================
+Date: 2026-12-09
+Student: Anas
+Tool: Cursor Grok
+Related Requirement: PAY-01, PAY-03, GEN-01, GEN-08, GEN-09, GEN-10
+Prompt:
+ii want you to do my part
+How the output was used:
+Built the P4 frontend pieces on top of the existing Next.js app: shared Stripe checkout,
+payment status and retry, refund status, notification bell and list, report button,
+image uploader, and the admin reports queue with hide/delete. Reviewed the pages against
+the payments, notifications, uploads and reports API.
+=========================================================================================
