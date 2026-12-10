@@ -300,10 +300,10 @@ export class ItinerariesService {
     images.splice(index, 1);
     activity.images = images;
     const saved = await itinerary.save();
-    await this.uploads.remove(imageId, user);
+    await this.uploads.remove(upload.id, user);
     return {
       deleted: true,
-      id: imageId,
+      id: upload.id,
       itinerary: this.toResponse(saved),
     };
   }

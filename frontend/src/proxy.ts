@@ -13,5 +13,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/account/:path*', '/admin/:path*', '/moderator/:path*', '/my-reservations/:path*'],
+  matcher: ['/account/:path*', '/admin/:path*', '/moderator/:path*', '/my-reservations/:path*', '/itineraries', '/itineraries/new', '/itineraries/((?!explore|public)[^/]+)/:path*'],
 };
