@@ -293,3 +293,141 @@ a.header-greeting {
 a.header-greeting:hover {
   color: var(--green-dark);
 }
+
+/* Moderator dashboards (P7): give the plain forms and cards the site's look. */
+.moderator-area > section,
+.moderator-area article,
+.moderator-area form:not(.filter-bar) {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.moderator-area > section + section,
+.moderator-area section section,
+.moderator-area article + article {
+  margin-top: 16px;
+}
+
+.moderator-area article {
+  border-radius: 10px !important;
+  border-color: var(--line) !important;
+  background: var(--surface);
+}
+
+.moderator-area h1 {
+  margin: 0 0 6px;
+  color: var(--green-dark);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.moderator-area h2 {
+  margin: 18px 0 10px;
+  color: var(--green-dark);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.moderator-area h3 {
+  margin: 14px 0 8px;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.moderator-area p {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.moderator-area label {
+  display: grid;
+  margin: 6px 0;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.moderator-area label:has(> input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  text-transform: none;
+}
+
+.moderator-area br {
+  display: none;
+}
+
+.moderator-area input:not([type='checkbox']):not([type='file']),
+.moderator-area select,
+.moderator-area textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.moderator-area textarea {
+  min-height: 90px;
+}
+
+.moderator-area button:not(.button):not(.button-link) {
+  display: inline-flex;
+  min-height: 38px;
+  margin: 8px 8px 0 0;
+  padding: 8px 16px;
+  align-items: center;
+  border: 1px solid var(--green-dark);
+  border-radius: 7px;
+  background: var(--green-dark);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.moderator-area button:not(.button):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.moderator-area table:not(.data-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.moderator-area table:not(.data-table) th,
+.moderator-area table:not(.data-table) td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .moderator-area > section,
+  .moderator-area article,
+  .moderator-area form:not(.filter-bar) {
+    padding: 14px;
+  }
+
+  .moderator-area table:not(.data-table) {
+    display: block;
+    overflow-x: auto;
+  }
+}

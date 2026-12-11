@@ -1,6 +1,7 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -75,6 +76,26 @@ export class FlightsService {
     if (!flight) throw new NotFoundException('Flight not found');
     return flight as any;
   }
+
+async listForAssignedAirline(user: P2Principal, query: { page: number; limit: number }) {
+    const airlineId = user.airlineIds[0];
+    if (!airlineId || user.airlineIds.length !== 1) {
+      throw new ForbiddenException('An assigned airline moderator is required');
+    }
+    this.access.manage(user, airlineId);
+    const filter = { airlineId: objectId(airlineId) };
+    const [data, total] = await Promise.all([
+      this.flights
+        .find(filter)
+        .sort({ departureAt: -1, _id: 1 })
+        .skip((query.page - 1) * query.limit)
+        .limit(query.limit)
+        .lean(),
+      this.flights.countDocuments(filter),
+    ]);
+    return { data, page: query.page, limit: query.limit, total };
+  }
+
   dates(departure: Date, arrival: Date) {
     if (
       !Number.isFinite(departure.getTime()) ||
@@ -129,6 +150,7 @@ export class FlightsService {
       throw e;
     }
   }
+
   async details(id: string) {
     const f = await this.get(id);
     const [airline, departure, arrival] = await Promise.all([
