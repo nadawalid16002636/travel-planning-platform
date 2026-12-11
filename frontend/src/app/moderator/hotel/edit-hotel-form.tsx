@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ProviderImages } from '@/components/provider-images';
 
 type Hotel = {
   _id: string;
@@ -25,7 +26,7 @@ export default function EditHotelForm({ hotel }: { hotel: Hotel }) {
   const [amenities, setAmenities] = useState(
     (hotel.amenities || []).join(', '),
   );
-  const [photos, setPhotos] = useState((hotel.photos || []).join('\n'));
+  const [photos, setPhotos] = useState<string[]>(hotel.photos || []);
   const [message, setMessage] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -49,10 +50,7 @@ export default function EditHotelForm({ hotel }: { hotel: Hotel }) {
             .split(',')
             .map((item) => item.trim())
             .filter(Boolean),
-          photos: photos
-            .split('\n')
-            .map((item) => item.trim())
-            .filter(Boolean),
+          photos,
         }),
       });
 
@@ -145,14 +143,11 @@ export default function EditHotelForm({ hotel }: { hotel: Hotel }) {
 
       <br />
 
-      <label>
-        Photo URLs (one URL per line)
-        <textarea
-          value={photos}
-          onChange={(e) => setPhotos(e.target.value)}
-          placeholder="https://example.com/photo.jpg"
-        />
-      </label>
+      <div className="control-label">
+        Photos (up to 5, JPG or PNG, 5 MB each)
+        <ProviderImages purpose="hotel" entityId={hotel._id} urls={photos} onChange={setPhotos} />
+        <span className="form-note">Upload, then save the profile.</span>
+      </div>
 
       <br />
 

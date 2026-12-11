@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { ProviderImages } from '@/components/provider-images';
 
 type Airline = {
   _id: string;
@@ -39,7 +40,7 @@ export default function EditAirlineForm({
           code: code.toUpperCase().trim(),
           country,
           description,
-          ...(logo.trim() ? { logo: logo.trim() } : {}),
+          ...(logo ? { logo } : {}),
         }),
       });
 
@@ -102,15 +103,16 @@ export default function EditAirlineForm({
 
       <br />
 
-      <label>
-        Logo URL (HTTPS)
-        <input
-          type="url"
-          value={logo}
-          onChange={(e) => setLogo(e.target.value)}
-          placeholder="https://example.com/logo.png"
+      <div className="control-label">
+        Logo (1 image, JPG or PNG, 5 MB max)
+        <ProviderImages
+          purpose="airline-logo"
+          entityId={airline._id}
+          urls={logo ? [logo] : []}
+          onChange={(urls) => setLogo(urls[urls.length - 1] ?? '')}
         />
-      </label>
+        <span className="form-note">Upload, then save the profile.</span>
+      </div>
 
       <br />
 

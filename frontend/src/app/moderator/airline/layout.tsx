@@ -19,7 +19,7 @@ export default async function AirlineModeratorLayout({
   return (
     <main className="page-width account-layout">
       <SideNav title="Airline management" links={links} />
-      <div>{children}</div>
+      <div className="moderator-area">{children}</div>
     </main>
   );
 }

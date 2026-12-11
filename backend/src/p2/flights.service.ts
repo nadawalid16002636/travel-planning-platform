@@ -1,9 +1,9 @@
 import {
   BadRequestException,
-ConflictException,
-ForbiddenException,
-Injectable,
-NotFoundException,
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, type ClientSession } from 'mongoose';
@@ -77,22 +77,24 @@ export class FlightsService {
     return flight as any;
   }
 
-async listForAssignedAirline(user: P2Principal) {
-  const airlineId = user.airlineIds[0];
-
-  if (!airlineId || user.airlineIds.length !== 1) {
-    throw new ForbiddenException(
-      'An assigned airline moderator is required',
-    );
+async listForAssignedAirline(user: P2Principal, query: { page: number; limit: number }) {
+    const airlineId = user.airlineIds[0];
+    if (!airlineId || user.airlineIds.length !== 1) {
+      throw new ForbiddenException('An assigned airline moderator is required');
+    }
+    this.access.manage(user, airlineId);
+    const filter = { airlineId: objectId(airlineId) };
+    const [data, total] = await Promise.all([
+      this.flights
+        .find(filter)
+        .sort({ departureAt: -1, _id: 1 })
+        .skip((query.page - 1) * query.limit)
+        .limit(query.limit)
+        .lean(),
+      this.flights.countDocuments(filter),
+    ]);
+    return { data, page: query.page, limit: query.limit, total };
   }
-
-  this.access.manage(user, airlineId);
-
-  return this.flights
-    .find({ airlineId: objectId(airlineId) })
-    .sort({ departureAt: -1 })
-    .lean();
-}
 
   dates(departure: Date, arrival: Date) {
     if (
@@ -148,7 +150,6 @@ async listForAssignedAirline(user: P2Principal) {
       throw e;
     }
   }
-
 
   async details(id: string) {
     const f = await this.get(id);

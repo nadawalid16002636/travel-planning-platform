@@ -1,3 +1,4 @@
+import { PaginationQueryDto } from '../common/pagination.dto.js';
 import { Public } from '../common/decorators.js';
 import {
   Body,
@@ -85,12 +86,12 @@ export class FlightsController {
     return this.flights.search(q);
   }
   @Get('managed')
-@UseGuards(P2Access)
-@ApiCookieAuth()
-@ApiOperation({ summary: 'List flights for the authenticated airline moderator' })
-listManaged(@Req() req: any) {
-  return this.flights.listForAssignedAirline(req.p2Principal);
-}
+  @UseGuards(P2Access)
+  @ApiCookieAuth()
+  @ApiOperation({ summary: 'FLT-03..FLT-06: flights of the airline moderator\'s assigned airline (paginated, GEN-05)' })
+  listManaged(@Req() req: any, @Query() query: PaginationQueryDto) {
+    return this.flights.listForAssignedAirline(req.p2Principal, query);
+  }
   @Public()
   @Get(':id')
   @ApiOperation({
