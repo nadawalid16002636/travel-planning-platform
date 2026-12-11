@@ -1,8 +1,9 @@
 import {
   BadRequestException,
-  ConflictException,
-  Injectable,
-  NotFoundException,
+ConflictException,
+ForbiddenException,
+Injectable,
+NotFoundException,
 } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types, type ClientSession } from 'mongoose';
@@ -75,6 +76,24 @@ export class FlightsService {
     if (!flight) throw new NotFoundException('Flight not found');
     return flight as any;
   }
+
+async listForAssignedAirline(user: P2Principal) {
+  const airlineId = user.airlineIds[0];
+
+  if (!airlineId || user.airlineIds.length !== 1) {
+    throw new ForbiddenException(
+      'An assigned airline moderator is required',
+    );
+  }
+
+  this.access.manage(user, airlineId);
+
+  return this.flights
+    .find({ airlineId: objectId(airlineId) })
+    .sort({ departureAt: -1 })
+    .lean();
+}
+
   dates(departure: Date, arrival: Date) {
     if (
       !Number.isFinite(departure.getTime()) ||
@@ -129,6 +148,8 @@ export class FlightsService {
       throw e;
     }
   }
+
+
   async details(id: string) {
     const f = await this.get(id);
     const [airline, departure, arrival] = await Promise.all([
