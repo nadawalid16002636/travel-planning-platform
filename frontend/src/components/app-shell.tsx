@@ -138,6 +138,7 @@ function SiteHeader() {
           <Link href="/flights">Find a flight</Link>
           <Link href="/itineraries/explore">Explore trips</Link>
           {user?.role === ROLE.USER && <Link href="/itineraries">My itineraries</Link>}
+          <Link href="/blog">Blog</Link>
           {user && (
             <Link href="/my-reservations">
               My reservations
@@ -185,6 +186,7 @@ function SiteHeader() {
           <Link href="/hotels" onClick={() => setMenuOpen(false)}>Find a stay</Link>
           <Link href="/flights" onClick={() => setMenuOpen(false)}>Find a flight</Link>
           <Link href="/itineraries/explore" onClick={() => setMenuOpen(false)}>Explore trips</Link>
+          <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
           {user ? (
             <>
               <Link href="/my-reservations" onClick={() => setMenuOpen(false)}>My reservations</Link>

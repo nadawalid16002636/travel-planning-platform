@@ -236,6 +236,8 @@ export class PostsService {
       createdAt: post.createdAt,
       updatedAt: post.updatedAt,
       likeCount: post.likes?.length ?? 0,
+      // BLG-06: lets the page show "Liked" after a reload; false for guests
+      likedByMe: !!user && (post.likes ?? []).some((liker: Types.ObjectId) => String(liker) === user.sub),
       commentCount: visibleComments.length,
       ...(post.hidden ? { hidden: true } : {}),
       comments: pageComments.map((comment: any) => ({
