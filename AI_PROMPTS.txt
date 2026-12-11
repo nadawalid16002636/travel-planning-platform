@@ -450,22 +450,6 @@ Claude reviewed the frontend on develop and built the P1 pages (registration, ac
 password change, route protection, admin console) plus an admin providers endpoint. I tested every flow live
 in the browser against our Atlas database and reviewed the code before committing.
 =========================================================================================
-Date: 2026-12-11
-Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
-Tool: ChatGPT
-Related Requirement: P7 – Airline and Hotel Moderator Dashboard (airline profile, flight management, cabin management, passenger manifests, hotel profile, room management, availability and policies)
-Prompt summary:
-Help me implement my assigned P7 frontend work in the existing Travel Planning and Booking Platform. Inspect the existing NestJS backend and Next.js frontend structure, preserve teammate code, and guide me step by step through building the airline and hotel moderator dashboards. Implement airline profile editing, flight creation and editing, flight cancellation, cabin management, passenger manifest viewing and CSV export, hotel profile editing, room creation/editing/deletion, room availability blocking and unblocking, and hotel policy management. Use the existing API routes, role checks and provider ownership restrictions.
-How the output was used:
-Used ChatGPT guidance to implement the airline and hotel moderator frontend pages and forms in the existing Next.js application. Added the managed-airline flights endpoint and corresponding service method to support listing flights belonging to the authenticated airline moderator. Tested the moderator dashboards, profile updates, flight and cabin management, passenger manifest and CSV export, room management, availability blocking/unblocking, and hotel policies using the local application and demo moderator accounts. Reviewed the generated code and verified the relevant flows manually.
-Date: 2026-12-11
-Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
-Tool: ChatGPT
-Related Requirement: P7 – Integration, Git publication and AI documentation
-Prompt summary:
-Guide me through reviewing my Git changes, excluding unrelated local files, staging only my P7 implementation, creating a descriptive commit, pushing my feature branch to GitHub, and opening a pull request against main. Help me document the AI-assisted work in AI_PROMPTS.txt.
-How the output was used:
-Reviewed the Git status and diff, restored unrelated package-lock.json and AGENTS.md changes, excluded the local mongod-backup.cfg file, and staged the P7 backend and frontend changes. Created commit f453923 and pushed feature/P7-moderator-dashboard to GitHub. Opened a pull request against main for team review. The pull request is awaiting an approving review before merging.
 Date: 2026-12-09
 Student: Anas
 Tool: Cursor Grok
@@ -492,6 +476,7 @@ itinerary, public search, public itinerary page (ISR) and clone. It also made th
 route accept the stored filename, because activities only keep image URLs. Flows were checked in a
 headless browser against a mock API; I must still test them against our Atlas backend and review the
 code before merging.
+=========================================================================================
 
 Date: 2026-12-06
 Student: Hamza (P6, blog and community frontend)
@@ -506,6 +491,7 @@ Added frontend/src/app/blog/* and frontend/src/lib/blog.ts and a Blog link in th
 project's TypeScript and ESLint configs, then tested each page in the browser against the running API with a
 @test.local account (create, draft, publish, search, like, comment, attach itinerary, image upload, guest view),
 and deleted the test content afterwards.
+=========================================================================================
 
 Date: 2026-12-11
 Student: Hamza (P6, QA and documentation)
@@ -518,6 +504,7 @@ How the output was used:
 Merged develop into the blog branch (kept the Blog link next to the new itinerary links), ran the walkthrough in
 the browser against the running API, fixed the flights/itinerary list shape bug on a separate branch, and wrote
 docs/qa/FRONTEND_WALKTHROUGH.md with the results and what could not be checked yet.
+=========================================================================================
 
 Date: 2026-12-11
 Student: Yassin (team lead)
@@ -530,6 +517,7 @@ Claude changed the blog pages to the rendering strategies in section 9 (ISR for 
 pages, Dynamic SSR for listing/search and the editor pages) and added likedByMe so the like button survives a
 reload. I tested it live against our Atlas backend (listing, search, tags, post, author, like, comment, draft
 privacy, login redirects) and deleted the test posts.
+=========================================================================================
 Date: 2026-12-11
 Student: Yassin (team lead)
 Tool: Claude
@@ -541,6 +529,7 @@ Claude found that the frontend lockfile only worked on Windows and that the hote
 browser. It regenerated the lockfile for all platforms, server-rendered hotel search, my reservations and the
 home page, and rewrote the frontend README with setup, pages and the rendering strategy of every page. I
 tested hotel search, filters and my reservations live against our Atlas backend.
+=========================================================================================
 Date: 2026-12-11
 Student: Yassin (team lead)
 Tool: Claude
@@ -553,3 +542,34 @@ Claude checked every backend endpoint against the frontend and crawled every pag
 (also at phone width). It found that hotel payments were sent to Stripe in dollars instead of cents (a 280 USD
 stay was charged 2.80 USD) and that most pages had no error/404/loading state, and fixed both with tests. I
 verified the payment fix with a live Stripe test-mode booking.
+=========================================================================================
+Date: 2026-12-11
+Student: Yassin (team lead)
+Tool: Claude
+Related Requirement: FLT-01, HTL-01, HTL-22, GEN-05, GEN-08 (moderator dashboards and admin provider creation)
+Prompt:
+fix and finish all
+How the output was used:
+Claude reviewed Marwan's moderator dashboards and finished them: the hotel reservations page, real logo/photo
+uploads instead of pasted URLs, pagination of the moderator flight list, server rendering of the airline
+policies page and the site styles. It also added the admin pages to create an airline or hotel, and fixed the
+backend rejecting our own upload URLs. I tested every moderator and admin flow live against our Atlas backend.
+=========================================================================================
+Date: 2026-12-11
+Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
+Tool: ChatGPT
+Related Requirement: P7 – Airline and Hotel Moderator Dashboard (airline profile, flight management, cabin management, passenger manifests, hotel profile, room management, availability and policies)
+Prompt summary:
+Help me implement my assigned P7 frontend work in the existing Travel Planning and Booking Platform. Inspect the existing NestJS backend and Next.js frontend structure, preserve teammate code, and guide me step by step through building the airline and hotel moderator dashboards. Implement airline profile editing, flight creation and editing, flight cancellation, cabin management, passenger manifest viewing and CSV export, hotel profile editing, room creation/editing/deletion, room availability blocking and unblocking, and hotel policy management. Use the existing API routes, role checks and provider ownership restrictions.
+How the output was used:
+Used ChatGPT guidance to implement the airline and hotel moderator frontend pages and forms in the existing Next.js application. Added the managed-airline flights endpoint and corresponding service method to support listing flights belonging to the authenticated airline moderator. Tested the moderator dashboards, profile updates, flight and cabin management, passenger manifest and CSV export, room management, availability blocking/unblocking, and hotel policies using the local application and demo moderator accounts. Reviewed the generated code and verified the relevant flows manually.
+=========================================================================================
+Date: 2026-12-11
+Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
+Tool: ChatGPT
+Related Requirement: P7 – Integration, Git publication and AI documentation
+Prompt summary:
+Guide me through reviewing my Git changes, excluding unrelated local files, staging only my P7 implementation, creating a descriptive commit, pushing my feature branch to GitHub, and opening a pull request against main. Help me document the AI-assisted work in AI_PROMPTS.txt.
+How the output was used:
+Reviewed the Git status and diff, restored unrelated package-lock.json and AGENTS.md changes, excluded the local mongod-backup.cfg file, and staged the P7 backend and frontend changes. Created commit f453923 and pushed feature/P7-moderator-dashboard to GitHub. Opened a pull request against main for team review. The pull request is awaiting an approving review before merging.
+=========================================================================================

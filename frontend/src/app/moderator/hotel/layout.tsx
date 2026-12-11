@@ -8,6 +8,7 @@ const links = [
   { href: '/moderator/hotel/rooms', label: 'Rooms' },
   { href: '/moderator/hotel/availability', label: 'Availability' },
   { href: '/moderator/hotel/policies', label: 'Policies' },
+  { href: '/moderator/hotel/reservations', label: 'Reservations' },
 ];
 
 export default async function HotelModeratorLayout({
@@ -20,7 +21,7 @@ export default async function HotelModeratorLayout({
   return (
     <main className="page-width account-layout">
       <SideNav title="Hotel management" links={links} />
-      <div>{children}</div>
+      <div className="moderator-area">{children}</div>
     </main>
   );
 }

@@ -12,9 +12,10 @@ export class CreateAirlineDto {
   @ApiProperty() @IsString() @Matches(/\S/) country: string;
   @ApiPropertyOptional() @IsOptional() @IsString() description?: string;
   @ApiPropertyOptional({
-    description: 'Validated upload URL provided by P4 (GEN-08)',
+    description: 'URL returned by POST /api/uploads (purpose airline-logo, GEN-08)',
   })
   @IsOptional()
-  @IsUrl({ protocols: ['https'], require_protocol: true })
+  // our own upload URLs are http://localhost:3000/... when running locally
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true, require_tld: false })
   logo?: string;
 }

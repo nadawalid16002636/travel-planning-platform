@@ -21,6 +21,11 @@ export default async function ProvidersPage({ searchParams }: { searchParams: Pr
     <>
       <p className="eyebrow">Administrator</p>
       <h1 className="console-title">Airlines & hotels</h1>
+      <div className="actions-row" style={{ margin: '4px 0 12px' }}>
+        <Link className="button button-dark button-small" href={`/admin/providers/new?type=${type}`}>
+          Add {type === 'airline' ? 'an airline' : 'a hotel'}
+        </Link>
+      </div>
       <p className="panel-lead">
         A deactivated provider disappears from search and cannot be booked. Existing confirmed bookings stay valid, and
         its moderators and affected travelers are notified.

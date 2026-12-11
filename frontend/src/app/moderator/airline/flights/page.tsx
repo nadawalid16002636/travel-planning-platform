@@ -1,6 +1,7 @@
 
+import { Pager, pageFrom } from '@/components/p1/pager';
 import { ROLE } from '@/lib/roles';
-import { requireUser, serverApi } from '@/lib/server-api';
+import { requireUser, serverApi, toQuery } from '@/lib/server-api';
 import CreateFlightForm from './create-flight-form';
 import EditFlightForm from './edit-flight-form';
 import CabinsManager from './cabins-manager';
@@ -26,7 +27,8 @@ type Flight = {
 }[];
 };
 
-export default async function AirlineFlightsPage() {
+/** FLT-03..FLT-06, FLT-29. Dynamic SSR: the airline's flights, 10 per page (GEN-05). */
+export default async function AirlineFlightsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const user = await requireUser('/moderator/airline/flights', [
     ROLE.AIRLINE_MOD,
   ]);
@@ -35,7 +37,9 @@ export default async function AirlineFlightsPage() {
     return <p>No airline is assigned to your moderator account.</p>;
   }
 
-  const flights = await serverApi<Flight[]>('/flights/managed');
+  const page = pageFrom((await searchParams).page);
+  const result = await serverApi<{ data: Flight[]; total: number }>('/flights/managed' + toQuery({ page, limit: 10 }));
+  const flights = result.data;
 
   return (
     <section>
@@ -87,6 +91,7 @@ export default async function AirlineFlightsPage() {
           ))}
         </div>
       )}
+      <Pager basePath="/moderator/airline/flights" params={{}} page={page} limit={10} total={result.total} />
     </section>
   );
 }

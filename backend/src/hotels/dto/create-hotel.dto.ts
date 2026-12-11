@@ -57,8 +57,9 @@ export class CreateHotelDto {
 
   @IsOptional()
   @IsArray()
-  @ArrayMaxSize(20)
-  @IsUrl({}, { each: true })
-  @ApiPropertyOptional({ type: [String], maxItems: 20 })
+  @ArrayMaxSize(5) // GEN-08: up to 5 images per hotel
+  // URLs returned by POST /api/uploads (purpose hotel); http://localhost:3000/... when running locally
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true, require_tld: false }, { each: true })
+  @ApiPropertyOptional({ type: [String], maxItems: 5 })
   photos?: string[];
 }

@@ -48,7 +48,7 @@ export class CreateHotelRoomDto {
   @Min(1)
   @ApiProperty({
     minimum: 1,
-    description: 'Price in the currency smallest unit per night.',
+    description: 'Price per night in major units of the platform currency (1000 = 1,000.00).',
   })
   pricePerNight: number;
 
@@ -102,7 +102,7 @@ export class UpdateHotelRoomDto {
   @Min(1)
   @ApiPropertyOptional({
     minimum: 1,
-    description: 'Price in the currency smallest unit per night.',
+    description: 'Price per night in major units of the platform currency (1000 = 1,000.00).',
   })
   pricePerNight?: number;
 
