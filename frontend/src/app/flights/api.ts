@@ -24,7 +24,7 @@ export type Offer = Flight & {
   availableSeats: number;
 };
 export type OfferPage = {
-  items: Offer[];
+  data: Offer[]; // GEN-05 list shape { data, page, limit, total }
   page: number;
   limit: number;
   total: number;

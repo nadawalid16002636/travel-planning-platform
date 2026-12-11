@@ -450,8 +450,18 @@ Claude reviewed the frontend on develop and built the P1 pages (registration, ac
 password change, route protection, admin console) plus an admin providers endpoint. I tested every flow live
 in the browser against our Atlas database and reviewed the code before committing.
 =========================================================================================
+Date: 2026-12-09
+Student: Anas
+Tool: Cursor Grok
+Related Requirement: PAY-01, PAY-03, GEN-01, GEN-08, GEN-09, GEN-10
+Prompt:
+ii want you to do my part
+How the output was used:
+Built the P4 frontend pieces on top of the existing Next.js app: shared Stripe checkout,
+payment status and retry, refund status, notification bell and list, report button,
+image uploader, and the admin reports queue with hide/delete. Reviewed the pages against
+the payments, notifications, uploads and reports API.
 
-================================================
 Date: 2026-12-07
 Student: Nada Nasreldin (P5)
 Tool: Claude
@@ -466,9 +476,8 @@ itinerary, public search, public itinerary page (ISR) and clone. It also made th
 route accept the stored filename, because activities only keep image URLs. Flows were checked in a
 headless browser against a mock API; I must still test them against our Atlas backend and review the
 code before merging.
-================================================
+=========================================================================================
 
-================================================
 Date: 2026-12-06
 Student: Hamza (P6, blog and community frontend)
 Tool: Claude
@@ -482,9 +491,8 @@ Added frontend/src/app/blog/* and frontend/src/lib/blog.ts and a Blog link in th
 project's TypeScript and ESLint configs, then tested each page in the browser against the running API with a
 @test.local account (create, draft, publish, search, like, comment, attach itinerary, image upload, guest view),
 and deleted the test content afterwards.
-================================================
+=========================================================================================
 
-================================================
 Date: 2026-12-11
 Student: Hamza (P6, QA and documentation)
 Tool: Claude
@@ -496,7 +504,8 @@ How the output was used:
 Merged develop into the blog branch (kept the Blog link next to the new itinerary links), ran the walkthrough in
 the browser against the running API, fixed the flights/itinerary list shape bug on a separate branch, and wrote
 docs/qa/FRONTEND_WALKTHROUGH.md with the results and what could not be checked yet.
-================================================
+=========================================================================================
+
 Date: 2026-12-11
 Student: Yassin (team lead)
 Tool: Claude

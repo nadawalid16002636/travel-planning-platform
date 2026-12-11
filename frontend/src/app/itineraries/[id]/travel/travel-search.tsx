@@ -336,9 +336,9 @@ function FlightPanel({ itineraryId, firstCity, lastDate }: { itineraryId: string
                   Open in flight search to book
                 </Link>
               </div>
-              <OfferList title={`Outbound · ${formatDay(result.departureDate)}`} offers={option.results.outbound?.items ?? []} />
+              <OfferList title={`Outbound · ${formatDay(result.departureDate)}`} offers={option.results.outbound?.data ?? []} />
               {result.returnDate && (
-                <OfferList title={`Return · ${formatDay(result.returnDate)}`} offers={option.results.inbound?.items ?? []} />
+                <OfferList title={`Return · ${formatDay(result.returnDate)}`} offers={option.results.inbound?.data ?? []} />
               )}
             </div>
           ))}
