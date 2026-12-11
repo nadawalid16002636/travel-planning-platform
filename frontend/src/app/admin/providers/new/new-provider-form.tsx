@@ -20,7 +20,7 @@ const emptyHotel = { name: '', address: '', description: '', starRating: '3', am
 /** Step 1 creates the airline/hotel; step 2 uploads its logo or photos (the upload needs its id). */
 export function NewProviderForm({ type, countries }: { type: 'airline' | 'hotel'; countries: CountryOption[] }) {
   const [country, setCountry] = useState('EG');
-  const [cities, setCities] = useState<City[]>([]);
+  const [cities, setCities] = useState<City[] | null>(null);
   const [city, setCity] = useState('');
   const [airline, setAirline] = useState({ name: '', code: '', description: '' });
   const [hotel, setHotel] = useState(emptyHotel);
@@ -209,7 +209,10 @@ export function NewProviderForm({ type, countries }: { type: 'airline' | 'hotel'
           <div className="form-row">
             <label className="control-label">
               Country
-              <select className="select-input" value={country} onChange={(event) => setCountry(event.target.value)}>
+              <select className="select-input" value={country} onChange={(event) => {
+                  setCities(null);
+                  setCountry(event.target.value);
+                }}>
                 {countries.map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.name}
@@ -220,8 +223,9 @@ export function NewProviderForm({ type, countries }: { type: 'airline' | 'hotel'
             <label className="control-label">
               City (official list)
               <select className="select-input" required value={city} onChange={(event) => setCity(event.target.value)}>
-                {cities.length === 0 && <option value="">No cities for this country</option>}
-                {cities.map((item) => (
+                {cities === null && <option value="">Loading cities…</option>}
+                {cities?.length === 0 && <option value="">No cities for this country</option>}
+                {(cities ?? []).map((item) => (
                   <option key={item._id} value={item.name}>
                     {item.name}
                   </option>

@@ -139,12 +139,9 @@ function SiteHeader() {
           <Link href="/itineraries/explore">Explore trips</Link>
           {user?.role === ROLE.USER && <Link href="/itineraries">My itineraries</Link>}
           <Link href="/blog">Blog</Link>
-          {user && (
-            <Link href="/my-reservations">
-              My reservations
-            </Link>
-          )}
-          {user && <Link href="/flights/bookings">My flight bookings</Link>}
+          {/* bookings are traveler-only pages (HTL-20, FLT-25) */}
+          {user?.role === ROLE.USER && <Link href="/my-reservations">My reservations</Link>}
+          {user?.role === ROLE.USER && <Link href="/flights/bookings">My flight bookings</Link>}
           {user && user.role !== ROLE.USER && <Link href={homeFor({ role: user.role })}>{dashboardLabel(user.role)}</Link>}
         </nav>
         <div className="header-actions">
@@ -189,11 +186,13 @@ function SiteHeader() {
           <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
           {user ? (
             <>
-              <Link href="/my-reservations" onClick={() => setMenuOpen(false)}>My reservations</Link>
               {user.role === ROLE.USER && (
-                <Link href="/itineraries" onClick={() => setMenuOpen(false)}>My itineraries</Link>
+                <>
+                  <Link href="/my-reservations" onClick={() => setMenuOpen(false)}>My reservations</Link>
+                  <Link href="/itineraries" onClick={() => setMenuOpen(false)}>My itineraries</Link>
+                  <Link href="/flights/bookings" onClick={() => setMenuOpen(false)}>My flight bookings</Link>
+                </>
               )}
-              <Link href="/flights/bookings" onClick={() => setMenuOpen(false)}>My flight bookings</Link>
               {user.role !== ROLE.USER && (
                 <Link href={homeFor({ role: user.role })} onClick={() => setMenuOpen(false)}>
                   {dashboardLabel(user.role)}
