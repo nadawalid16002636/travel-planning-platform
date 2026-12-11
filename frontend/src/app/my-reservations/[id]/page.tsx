@@ -8,6 +8,7 @@ import { StripePaymentPanel } from '@/components/stripe-payment-panel';
 import { api, errorMessage } from '@/lib/api';
 import type { Hotel, HotelBooking, HotelReview, PaymentStart } from '@/lib/hotel-types';
 import { hotelIdOf, hotelNameOf } from '@/lib/hotel-types';
+import { formatMinor } from '@/lib/p4';
 import type { FormEvent } from 'react';
 
 interface CancellationQuote {
@@ -273,7 +274,7 @@ function ReservationDetailsContent() {
             <section className="content-card">
               <h2>Refund status</h2>
               <div className="policy-line"><span>Status</span><strong>{refund.status}</strong></div>
-              <div className="policy-line"><span>Amount</span><strong>{money(refund.amount, refund.currency)}</strong></div>
+              <div className="policy-line"><span>Amount</span><strong>{formatMinor(refund.amount, refund.currency)}</strong></div>
               <Link href={`/refunds/${encodeURIComponent(refund.id)}`}>Open refund details</Link>
             </section>
           )}
