@@ -1,31 +1,21 @@
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { HotelCard } from '@/components/hotel-card';
 import { HotelSearchForm } from '@/components/hotel-search-form';
-import { api, errorMessage } from '@/lib/api';
+import { errorMessage } from '@/lib/api';
 import type { Hotel, PageResult } from '@/lib/hotel-types';
+import { publicApi } from '@/lib/itinerary-server';
 
-export default function HomePage() {
-  const [hotels, setHotels] = useState<Hotel[]>([]);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+/** Home page. ISR: the same for every visitor; the top-rated stays are refreshed every 5 minutes. */
+export const revalidate = 300;
 
-  useEffect(() => {
-    const controller = new AbortController();
-    api<PageResult<Hotel>>('/hotels/search?sortBy=rating&sortOrder=desc&limit=6', {
-      signal: controller.signal,
-    })
-      .then((result) => setHotels(result.data))
-      .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(errorMessage(cause));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, []);
+export default async function HomePage() {
+  let hotels: Hotel[] = [];
+  let error: string | null = null;
+  try {
+    hotels = (await publicApi<PageResult<Hotel>>('/hotels/search?sortBy=rating&sortOrder=desc&limit=6', revalidate)).data;
+  } catch (cause) {
+    error = errorMessage(cause);
+  }
 
   return (
     <main>
@@ -54,9 +44,7 @@ export default function HomePage() {
           </div>
           <Link className="section-link" href="/hotels">Explore all stays →</Link>
         </div>
-        {loading ? (
-          <div className="loading-state">Finding welcoming places to stay…</div>
-        ) : error ? (
+        {error ? (
           <div className="error-state" role="alert">
             We couldn’t load stays from the travel service. {error}
           </div>

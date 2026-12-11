@@ -59,8 +59,11 @@ credentials or other secrets in the frontend.
 | Public itinerary `/itineraries/public/[id]` | **ISR** (60 s) | Same reasons as a published post. |
 | Blog listing and search `/blog` | **Dynamic SSR** | Depends on the query string and must be fresh; still server-rendered for SEO. |
 | Public itinerary search `/itineraries/explore` | **Dynamic SSR** | Query-dependent results. |
-| Flight and hotel search | **Dynamic SSR** | Prices and availability change all the time. |
-| Booking pages, my reservations, private itineraries, account | **Dynamic SSR** | Private, per-user data read with the session cookie; never cached. |
+| Flight and hotel search `/flights`, `/hotels` | **Dynamic SSR** | Prices and availability change all the time; filters, sorting and paging are in the URL. |
+| Home `/` | **ISR** (5 min) | Same for every visitor; shows the top-rated stays. |
+| My reservations `/my-reservations`, account pages | **Dynamic SSR** | Private, per-user data read on the server with the session cookie; never cached. |
+| Booking flows (`/hotels/[id]/book`, `/flights/checkout`) and booking details | **Dynamic route + Client Components** | Holds with a countdown, guest/passenger forms and the Stripe card form all need the browser; nothing is cached. |
+| Private itineraries `/itineraries`, `/itineraries/[id]` | **Dynamic SSR** | Private data read on the server with the session cookie. |
 | Blog editor and drafts, itinerary editor | **Dynamic SSR + Client Components** | Session checked on the server; editing needs browser interactivity. |
 | Admin and moderator dashboards | **Dynamic SSR** | Private, role-restricted, always current. Actions are small Client Components followed by `router.refresh()`. |
 | Likes, comments, checkout form, notifications bell | **Client Components** | Browser-side interactivity only. |
