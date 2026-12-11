@@ -412,4 +412,16 @@ describe('PostsService', () => {
     const asCommenter = await service.postPage(String(post._id), { page: 1, limit: 10 } as any, { sub: String(commenterId), role: 'user' } as any);
     expect(asCommenter.comments).toHaveLength(2);
   });
+  it('BLG-06: tells the signed-in user whether they already liked the post', async () => {
+    const likerId = new Types.ObjectId();
+    const post: any = {
+      _id: new Types.ObjectId(), authorId: new Types.ObjectId(user.sub), title: 'Trip', body: 'Body',
+      status: PostStatus.PUBLISHED, tags: [], images: [], likes: [likerId], comments: [],
+    };
+    (service as any).postModel.findById = vi.fn().mockReturnValue({ exec: vi.fn().mockResolvedValue(post) });
+    const liker = { sub: String(likerId), role: 'user' } as any;
+    expect((await service.postPage(String(post._id), { page: 1, limit: 10 } as any, liker)).likedByMe).toBe(true);
+    expect((await service.postPage(String(post._id), { page: 1, limit: 10 } as any, user)).likedByMe).toBe(false);
+    expect((await service.postPage(String(post._id), { page: 1, limit: 10 } as any)).likedByMe).toBe(false);
+  });
 });

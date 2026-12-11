@@ -1,12 +1,12 @@
-'use client';
-
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/components/app-shell';
-import { api, errorMessage } from '@/lib/api';
+import { errorMessage } from '@/lib/api';
 import type { HotelBookingGroups } from '@/lib/hotel-types';
 import { hotelNameOf } from '@/lib/hotel-types';
+import { ROLE } from '@/lib/roles';
+import { requireUser, serverApi } from '@/lib/server-api';
+
+export const metadata: Metadata = { title: 'My reservations', robots: { index: false } };
 
 type ReservationGroup = 'upcoming' | 'past' | 'cancelled';
 
@@ -16,62 +16,46 @@ const groupLabels: Record<ReservationGroup, string> = {
   cancelled: 'Cancelled',
 };
 
-export default function MyReservationsPage() {
-  const router = useRouter();
-  const { user, loading: authLoading } = useAuth();
-  const [group, setGroup] = useState<ReservationGroup>('upcoming');
-  const [reservations, setReservations] = useState<HotelBookingGroups | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+/**
+ * HTL-20: my hotel reservations grouped as Upcoming, Past and Cancelled.
+ * Dynamic SSR: private, per-user data loaded on the server with the session cookie, never cached.
+ */
+export default async function MyReservationsPage({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  await requireUser('/my-reservations', [ROLE.USER]);
+  const tab = (await searchParams).tab;
+  const group: ReservationGroup = tab === 'past' || tab === 'cancelled' ? tab : 'upcoming';
 
-  useEffect(() => {
-    if (!authLoading && !user) router.replace('/login?next=%2Fmy-reservations');
-  }, [authLoading, user, router]);
-
-  useEffect(() => {
-    if (!user) return;
-    const controller = new AbortController();
-    api<HotelBookingGroups>('/hotel-bookings?page=1&limit=20', { signal: controller.signal })
-      .then(setReservations)
-      .catch((cause: unknown) => {
-        if (!controller.signal.aborted) setError(errorMessage(cause));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [user]);
-
-  if (authLoading || !user) {
-    return <main className="page-width page-pad loading-state">Checking your account…</main>;
+  let reservations: HotelBookingGroups | null = null;
+  let error = '';
+  try {
+    reservations = await serverApi<HotelBookingGroups>('/hotel-bookings?page=1&limit=20');
+  } catch (cause) {
+    error = errorMessage(cause);
   }
-
-  const current = reservations?.[group];
-  const items = current?.data ?? [];
+  const items = reservations?.[group].data ?? [];
 
   return (
     <main className="page-width page-pad">
       <p className="eyebrow">Your travels</p>
       <h1 className="page-heading">My reservations.</h1>
       <p className="page-subheading">Everything about your stays, from the first plan to the last checkout.</p>
-      <div className="reservation-tabs" role="tablist" aria-label="Reservation categories">
+      <nav className="reservation-tabs" aria-label="Reservation categories">
         {(Object.keys(groupLabels) as ReservationGroup[]).map((value) => (
-          <button
+          <Link
             className={`reservation-tab${group === value ? ' active' : ''}`}
             key={value}
-            role="tab"
-            aria-selected={group === value}
-            onClick={() => setGroup(value)}
+            href={value === 'upcoming' ? '/my-reservations' : `/my-reservations?tab=${value}`}
+            aria-current={group === value ? 'page' : undefined}
           >
             {groupLabels[value]}
             {reservations && <span> ({reservations[value].total})</span>}
-          </button>
+          </Link>
         ))}
-      </div>
-      {loading ? (
-        <div className="loading-state">Gathering your reservations…</div>
-      ) : error ? (
-        <div className="error-state" role="alert">Couldn’t load your reservations: {error}</div>
+      </nav>
+      {error ? (
+        <div className="error-state" role="alert">
+          Couldn’t load your reservations: {error}
+        </div>
       ) : items.length ? (
         <div className="reservation-list">
           {items.map((booking) => (
@@ -79,7 +63,10 @@ export default function MyReservationsPage() {
               <div>
                 <p className="eyebrow">{booking.reference ?? `Reservation ${booking._id.slice(-6).toUpperCase()}`}</p>
                 <h3>{hotelNameOf(booking)}</h3>
-                <p>{new Date(booking.checkIn).toLocaleDateString()} – {new Date(booking.checkOut).toLocaleDateString()} · {booking.rooms.length} {booking.rooms.length === 1 ? 'room' : 'rooms'}</p>
+                <p>
+                  {new Date(booking.checkIn).toLocaleDateString()} – {new Date(booking.checkOut).toLocaleDateString()} ·{' '}
+                  {booking.rooms.length} {booking.rooms.length === 1 ? 'room' : 'rooms'}
+                </p>
                 <p>{booking.rooms.map((room) => room.roomName).join(', ')}</p>
               </div>
               <div className="reservation-card-actions">
@@ -95,7 +82,9 @@ export default function MyReservationsPage() {
         <div className="empty-state">
           <h2>No {groupLabels[group].toLowerCase()} stays yet</h2>
           <p>When you make a reservation, its details will be waiting here.</p>
-          <Link className="button button-dark" href="/hotels">Explore stays</Link>
+          <Link className="button button-dark" href="/hotels">
+            Explore stays
+          </Link>
         </div>
       )}
     </main>

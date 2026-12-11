@@ -14,7 +14,7 @@ async function total(path: string) {
 }
 
 export default async function AdminOverviewPage() {
-  const [travelers, moderators, suspended, bookings, upcoming, audit] = await Promise.all([
+  const [travelers, moderators, suspended, bookings, upcoming, reports, audit] = await Promise.all([
     total('/admin/accounts?role=user&limit=1'),
     Promise.all([
       total('/admin/accounts?role=airline_moderator&limit=1'),
@@ -23,6 +23,7 @@ export default async function AdminOverviewPage() {
     total('/admin/accounts?status=suspended&limit=1'),
     total('/admin/bookings?limit=1'),
     total('/admin/bookings?status=confirmed&limit=1'),
+    total('/admin/reports?status=open&limit=1'),
     serverApi<Page<AuditEntry>>('/admin/audit-logs?limit=5').catch(() => null),
   ]);
 
@@ -32,6 +33,7 @@ export default async function AdminOverviewPage() {
     { label: 'Suspended accounts', value: suspended, href: '/admin/accounts?status=suspended' },
     { label: 'Bookings', value: bookings, href: '/admin/bookings' },
     { label: 'Confirmed bookings', value: upcoming, href: '/admin/bookings?status=confirmed' },
+    { label: 'Open reports', value: reports, href: '/admin/reports' },
   ];
 
   return (

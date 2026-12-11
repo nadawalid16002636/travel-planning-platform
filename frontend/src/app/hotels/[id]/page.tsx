@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { ReportButton } from '@/components/p4/report-button';
+import { HotelPhotoEditor } from '@/components/p4/hotel-photos';
 import { api, errorMessage } from '@/lib/api';
 import { safeImageUrl, type Hotel, type HotelReview, type PageResult } from '@/lib/hotel-types';
 import { useTodayString } from '@/lib/use-today';
@@ -171,6 +173,8 @@ function HotelDetailsPage() {
         </div>
       </div>
 
+      <HotelPhotoEditor hotel={hotel} onUpdated={setHotel} />
+
       <div className="detail-title-row">
         <div>
           <p className="eyebrow">{hotel.city}, {hotel.country} · {hotel.starRating ?? 0} star stay</p>
@@ -321,6 +325,7 @@ function HotelDetailsPage() {
                     <time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleDateString()}</time>
                   </div>
                   <p>{review.comment || 'A stay remembered fondly.'}</p>
+                  <ReportButton targetType="review" targetId={review._id} authorId={String(review.userId)} />
                 </article>
               ))}
             </div>

@@ -1,0 +1,154 @@
+.notification-bell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  background: var(--surface);
+}
+
+.notification-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #9b3b32;
+  color: white;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.notification-list {
+  display: grid;
+  margin: 18px 0;
+  padding: 0;
+  gap: 10px;
+  list-style: none;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.notification-item strong,
+.notification-item time {
+  display: block;
+}
+
+.notification-item time {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notification-unread {
+  border-color: #d7e4da;
+  background: #f4faf6;
+}
+
+.report-control {
+  margin-top: 8px;
+}
+
+.report-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.report-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.uploader {
+  display: grid;
+  gap: 10px;
+}
+
+.uploader-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.uploader-thumb {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  width: 120px;
+}
+
+.uploader-thumb img {
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.uploader-pick input {
+  display: none;
+}
+
+.payment-status-card {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sand);
+  font-size: 13px;
+}
+
+.status-succeeded,
+.status-refunded {
+  background: #e5f4ea;
+  color: var(--success);
+}
+
+.status-failed,
+.status-cancelled {
+  background: #fdeceb;
+  color: #9b3b32;
+}
+
+.status-pending {
+  background: #fff4dc;
+  color: #7a5a22;
+}
+
+.direct-moderation {
+  margin-top: 28px;
+}

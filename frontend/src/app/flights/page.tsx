@@ -52,12 +52,12 @@ function Offers({
           {data.total} {data.total === 1 ? "offer" : "offers"}
         </small>
       </h2>
-      {!data.items.length && (
+      {!data.data.length && (
         <p className="panel">
           No flights found. Try different dates or filters.
         </p>
       )}
-      {data.items.map((offer) => {
+      {data.data.map((offer) => {
         const leg = {
           flightId: offer._id,
           cabinClass: offer.cabins.cabinClass,
@@ -158,7 +158,7 @@ export default async function Flights({
     values.departureAirport && values.arrivalAirport && values.departureDate,
   );
   const [airports, results] = await Promise.allSettled([
-    flightApi<{ items: Airport[] }>("/airports?limit=100"),
+    flightApi<{ data: Airport[] }>("/airports?limit=100"),
     searching
       ? flightApi<SearchResult>("/flights/search?" + query)
       : Promise.resolve(null),
@@ -178,12 +178,12 @@ export default async function Flights({
           {airports.reason.message}
         </p>
       )}
-      {airports.status === "fulfilled" && !airports.value.items.length && (
+      {airports.status === "fulfilled" && !airports.value.data.length && (
         <p role="status">No airports are available to search.</p>
       )}
       <SearchForm
         key={navigation.toString()}
-        airports={airports.status === "fulfilled" ? airports.value.items : []}
+        airports={airports.status === "fulfilled" ? airports.value.data : []}
         values={values}
       />
       {results.status === "rejected" && (
