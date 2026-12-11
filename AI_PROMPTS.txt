@@ -530,3 +530,16 @@ browser. It regenerated the lockfile for all platforms, server-rendered hotel se
 home page, and rewrote the frontend README with setup, pages and the rendering strategy of every page. I
 tested hotel search, filters and my reservations live against our Atlas backend.
 =========================================================================================
+Date: 2026-12-11
+Student: Yassin (team lead)
+Tool: Claude
+Related Requirement: PAY-01, PAY-03, Milestone 2 loading/error states
+Prompt:
+i want you to check according to the project that nothing is missing except marwan parts an no errors and
+everything is correct
+How the output was used:
+Claude checked every backend endpoint against the frontend and crawled every page as guest, traveler and admin
+(also at phone width). It found that hotel payments were sent to Stripe in dollars instead of cents (a 280 USD
+stay was charged 2.80 USD) and that most pages had no error/404/loading state, and fixed both with tests. I
+verified the payment fix with a live Stripe test-mode booking.
+=========================================================================================

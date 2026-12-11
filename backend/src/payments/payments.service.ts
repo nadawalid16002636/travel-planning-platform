@@ -18,6 +18,7 @@ import { Payment, PaymentStatus } from './schemas/payment.schema.js';
 import { StripeEvent } from './schemas/payment.schema.js';
 import { Refund, RefundStatus } from './schemas/refund.schema.js';
 import { GatewayEvent, StripeGateway } from './stripe.gateway.js';
+import { toMinorUnits } from './money.js';
 
 interface Payable {
   bookingType: BookingType;
@@ -185,10 +186,11 @@ export class PaymentsService {
   ): Promise<{ refundId: string; amount: number }> {
     const bookingId = String(booking._id);
     const percent = this.refundPercent(booking.policySnapshot);
-    const amount = Math.floor((booking.totalAmount * percent) / 100);
-    if (amount <= 0) throw new BadRequestException('This cancellation has no refund');
+    if (Math.floor((booking.totalAmount * percent) / 100) <= 0) throw new BadRequestException('This cancellation has no refund');
     const payment = await this.payments.findOne({ bookingType: type, bookingId, status: 'succeeded' }).exec();
     if (!payment) throw new ConflictException('No successful payment to refund');
+    // PAY-03: refund in Stripe minor units, never more than was charged
+    const amount = Math.min(payment.amount, Math.floor((toMinorUnits(booking.totalAmount, payment.currency) * percent) / 100));
     const existing = await this.refunds.findOne({ bookingType: type, bookingId, status: { $ne: 'Failed' } }).exec();
     if (existing) return { refundId: existing.stripeRefundId, amount: existing.amount };
     const refund = await this.issueRefund(payment, amount, `refund-${type}-${bookingId}`);
@@ -427,7 +429,8 @@ export class PaymentsService {
         bookingType: type,
         bookingId,
         userId,
-        amount: booking.totalAmount,
+        // Stripe amounts are in minor units; hotel bookings store major units (PAY-01)
+        amount: toMinorUnits(booking.totalAmount, booking.currency),
         currency: booking.currency,
         expiresAt: booking.holdExpiresAt,
         acceptedAt: booking.policyAcceptedAt,
