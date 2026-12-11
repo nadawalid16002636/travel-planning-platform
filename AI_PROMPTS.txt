@@ -461,4 +461,3 @@ Built the P4 frontend pieces on top of the existing Next.js app: shared Stripe c
 payment status and retry, refund status, notification bell and list, report button,
 image uploader, and the admin reports queue with hide/delete. Reviewed the pages against
 the payments, notifications, uploads and reports API.
-=========================================================================================
