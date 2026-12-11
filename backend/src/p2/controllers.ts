@@ -84,6 +84,13 @@ export class FlightsController {
   search(@Query() q: SearchFlightsDto) {
     return this.flights.search(q);
   }
+  @Get('managed')
+@UseGuards(P2Access)
+@ApiCookieAuth()
+@ApiOperation({ summary: 'List flights for the authenticated airline moderator' })
+listManaged(@Req() req: any) {
+  return this.flights.listForAssignedAirline(req.p2Principal);
+}
   @Public()
   @Get(':id')
   @ApiOperation({

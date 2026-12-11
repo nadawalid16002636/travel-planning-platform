@@ -393,3 +393,60 @@ each fix, confirmed no real AI log entry was lost, ran the type-check and all te
 found and fixed two moderation bugs: comments could not be reported (GEN-09) and hidden posts, comments and
 itineraries were still shown publicly (GEN-10); new tests cover both.
 =========================================================================================
+=========================================================================================
+Date: 2026-11-24
+Student: Habiba (P3)
+Tool: Copilot SDK in VS Code
+Related Requirement: HTL-02, HTL-11, HTL-12, HTL-15, HTL-16, HTL-17, HTL-18,
+HTL-20, HTL-21, HTL-23, HTL-24, PAY-01, PAY-02
+Prompt summary:
+Set up the missing Next.js frontend and implement the P3 hotel traveler journey:
+hotel search and filters, details and rooms, multiple-room booking and guest
+assignment, policy acceptance, Stripe checkout, reservation groups/details,
+cancellation and refund preview, and review create/edit/delete. Use the existing
+backend contracts, keep credentials out of the frontend, and verify the app.
+How the output was used:
+Scaffolded the Next.js App Router frontend, connected hotel and account flows to
+the existing API, and added a reservation-scoped review lookup so a traveler can
+reliably find their own review for editing. This entry documents AI-assisted work;
+the student must review the implementation and local test results before merging.
+=========================================================================================
+
+================================================
+Date: 2026-11-24
+Student: Nada Walid (P2)
+Tool: ChatGPT
+Related Requirement: FLT-11, FLT-12, FLT-15, FLT-17
+Prompt:
+start with these this is the second part of the project for me
+this is the description
+start with it now
+How the output was used:
+Read the updated project description and started the Next.js traveler flight
+frontend with search, results, and flight details wired to the NestJS API.
+================================================
+
+================================================
+Date: 2026-11-24
+Student: Nada Walid (P2)
+Tool: ChatGPT
+Related Requirement: FLT-19, FLT-21, FLT-22, FLT-23, FLT-25, FLT-26, PAY-01, PAY-02
+Prompt:
+finish the rest
+How the output was used:
+Completed the traveler booking UI, with hold countdown, passenger and baggage
+forms, policy acceptance, Stripe Elements, booking history, refund preview,
+cancellation, and PDF download. Verified the browser flow with a local fixture
+and ran the P2 and payments backend test suites.
+================================================
+Date: 2026-12-05
+Student: Yassin (team lead)
+Tool: Claude
+Related Requirement: ACC-01, ACC-07a, ACC-08, ACC-09, ACC-12..ACC-17, GEN-07 (P1 frontend)
+Prompt:
+chedck whats done in the frontend i want to finish my part
+How the output was used:
+Claude reviewed the frontend on develop and built the P1 pages (registration, account settings, forced
+password change, route protection, admin console) plus an admin providers endpoint. I tested every flow live
+in the browser against our Atlas database and reviewed the code before committing.
+=========================================================================================
