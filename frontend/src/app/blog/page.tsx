@@ -1,74 +1,40 @@
-'use client';
-
-// BLG-02 browse published posts (filter by tag), BLG-08 clickable tags, BLG-09 search.
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useState, type FormEvent } from 'react';
-import { useAuth } from '@/components/app-shell';
 import { errorMessage } from '@/lib/api';
-import { blogApi, type Paginated, type PostCard } from '@/lib/blog';
-import { BlogPostCard, Pager } from './post-card';
+import type { Paginated, PostCard } from '@/lib/blog';
+import { serverApi, toQuery } from '@/lib/server-api';
+import { BlogHeaderActions } from './header-actions';
+import { BlogPostCard, LinkPager } from './post-card';
 import './blog.css';
 
-export default function BlogPage() {
-  return (
-    <Suspense fallback={<main className="page-width page-pad loading-state">Loading stories…</main>}>
-      <BlogList />
-    </Suspense>
-  );
-}
+export const metadata: Metadata = {
+  title: 'Travel stories',
+  description: 'Trips, tips and itineraries shared by Tripwise travelers. Search stories by place, tag or author.',
+};
 
-function BlogList() {
-  const router = useRouter();
-  const params = useSearchParams();
-  const { user } = useAuth();
-  const tag = params.get('tag') ?? '';
-  const keyword = params.get('q') ?? '';
-  const page = Math.max(1, Number(params.get('page')) || 1);
+type Search = { q?: string; tag?: string; page?: string };
 
-  const [input, setInput] = useState(keyword);
-  const [syncedKeyword, setSyncedKeyword] = useState(keyword);
-  if (syncedKeyword !== keyword) {
-    // Keep the search box in step with the URL (back/forward, tag links).
-    setSyncedKeyword(keyword);
-    setInput(keyword);
+/**
+ * BLG-02 browse (filter by tag), BLG-08 tags, BLG-09 search. Dynamic SSR: the results depend on
+ * the query string and must always be fresh, so the page is rendered on the server per request.
+ */
+export default async function BlogPage({ searchParams }: { searchParams: Promise<Search> }) {
+  const params = await searchParams;
+  const keyword = params.q?.trim().slice(0, 100) ?? '';
+  const tag = params.tag?.trim().toLowerCase().slice(0, 30) ?? '';
+  const page = /^[1-9]\d{0,3}$/.test(params.page ?? '') ? Number(params.page) : 1;
+
+  let result: Paginated<PostCard> | null = null;
+  let error = '';
+  try {
+    result = keyword
+      ? await serverApi<Paginated<PostCard>>('/posts/search' + toQuery({ keyword, tag, page, limit: 9 }))
+      : await serverApi<Paginated<PostCard>>('/posts' + toQuery({ tag, page, limit: 9 }));
+  } catch (cause) {
+    error = errorMessage(cause);
   }
 
-  const requestKey = `${keyword}|${tag}|${page}`;
-  const [state, setState] = useState<{ key: string; result: Paginated<PostCard> | null; error: string }>({
-    key: '',
-    result: null,
-    error: '',
-  });
-  const loading = state.key !== requestKey;
-  const { result, error } = state;
-
-  useEffect(() => {
-    let active = true;
-    const request = keyword ? blogApi.search(keyword, page, tag || undefined) : blogApi.browse(page, tag || undefined);
-    request
-      .then((data) => active && setState({ key: requestKey, result: data, error: '' }))
-      .catch((cause: unknown) => active && setState({ key: requestKey, result: null, error: errorMessage(cause) }));
-    return () => {
-      active = false;
-    };
-  }, [keyword, page, tag, requestKey]);
-
-  function go(next: { q?: string; tag?: string; page?: number }) {
-    const search = new URLSearchParams();
-    const q = next.q ?? keyword;
-    const t = next.tag ?? tag;
-    if (q) search.set('q', q);
-    if (t) search.set('tag', t);
-    if (next.page && next.page > 1) search.set('page', String(next.page));
-    router.push(`/blog${search.toString() ? `?${search}` : ''}`);
-  }
-
-  function onSearch(event: FormEvent) {
-    event.preventDefault();
-    go({ q: input.trim(), page: 1 });
-  }
-
+  const hrefFor = (target: number) => '/blog' + toQuery({ q: keyword, tag, page: target > 1 ? target : undefined });
   const posts = result?.data ?? [];
 
   return (
@@ -79,33 +45,27 @@ function BlogList() {
           <h1 className="page-heading">The Tripwise blog.</h1>
           <p className="page-subheading">Trips, tips and itineraries shared by travelers.</p>
         </div>
-        <div className="blog-header-actions">
-          {user && (
-            <Link className="button button-outline" href="/blog/mine">
-              My posts
-            </Link>
-          )}
-          <Link className="button button-dark" href={user ? '/blog/new' : '/login?next=%2Fblog%2Fnew'}>
-            Write a post
-          </Link>
-        </div>
+        <BlogHeaderActions />
       </div>
 
-      <form className="blog-search" onSubmit={onSearch} role="search">
+      {/* A plain GET form: searching works without client-side JavaScript. */}
+      <form className="blog-search" action="/blog" method="get" role="search">
         <input
           className="text-input"
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
+          name="q"
+          defaultValue={keyword}
+          maxLength={100}
           placeholder="Search by title, tag or author"
           aria-label="Search posts"
         />
+        {tag && <input type="hidden" name="tag" value={tag} />}
         <button className="button button-lime" type="submit">
           Search
         </button>
         {(keyword || tag) && (
-          <button className="button button-outline" type="button" onClick={() => router.push('/blog')}>
+          <Link className="button button-outline" href="/blog">
             Clear
-          </button>
+          </Link>
         )}
       </form>
 
@@ -113,8 +73,7 @@ function BlogList() {
         <p className="blog-filter-note">
           {keyword && (
             <>
-              Results for <strong>“{keyword}”</strong>
-              {' '}(most liked and commented first)
+              Results for <strong>“{keyword}”</strong> (most liked and commented first)
             </>
           )}
           {keyword && tag && ' · '}
@@ -126,9 +85,7 @@ function BlogList() {
         </p>
       )}
 
-      {loading ? (
-        <div className="loading-state">Loading stories…</div>
-      ) : error ? (
+      {error ? (
         <div className="error-state" role="alert">
           Couldn’t load posts: {error}
         </div>
@@ -144,7 +101,7 @@ function BlogList() {
               <BlogPostCard key={post.id} post={post} />
             ))}
           </div>
-          {result && <Pager page={result.page} limit={result.limit} total={result.total} onChange={(p) => go({ page: p })} />}
+          {result && <LinkPager page={result.page} limit={result.limit} total={result.total} hrefFor={hrefFor} />}
         </>
       )}
     </main>

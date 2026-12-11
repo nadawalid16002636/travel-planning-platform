@@ -66,3 +66,44 @@ export function Pager({
     </div>
   );
 }
+
+/** Link-based pager for server-rendered lists: every page is a normal URL. */
+export function LinkPager({
+  page,
+  limit,
+  total,
+  hrefFor,
+}: {
+  page: number;
+  limit: number;
+  total: number;
+  hrefFor: (page: number) => string;
+}) {
+  const pages = Math.max(1, Math.ceil(total / limit));
+  if (pages <= 1) return null;
+  return (
+    <nav className="pagination-controls" aria-label="Pages">
+      {page > 1 ? (
+        <Link className="button button-outline button-small" href={hrefFor(page - 1)}>
+          ← Previous
+        </Link>
+      ) : (
+        <span className="button button-outline button-small" aria-disabled="true">
+          ← Previous
+        </span>
+      )}
+      <span>
+        Page {page} of {pages}
+      </span>
+      {page < pages ? (
+        <Link className="button button-outline button-small" href={hrefFor(page + 1)}>
+          Next →
+        </Link>
+      ) : (
+        <span className="button button-outline button-small" aria-disabled="true">
+          Next →
+        </span>
+      )}
+    </nav>
+  );
+}

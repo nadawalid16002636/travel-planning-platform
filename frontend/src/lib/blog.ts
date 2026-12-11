@@ -56,6 +56,8 @@ export interface PostPage {
   createdAt: string;
   updatedAt: string;
   likeCount: number;
+  /** BLG-06: true when the signed-in user already liked the post */
+  likedByMe?: boolean;
   commentCount: number;
   hidden?: boolean;
   comments: PostComment[];
