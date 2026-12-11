@@ -274,6 +274,7 @@ function ReservationDetailsContent() {
               <h2>Refund status</h2>
               <div className="policy-line"><span>Status</span><strong>{refund.status}</strong></div>
               <div className="policy-line"><span>Amount</span><strong>{money(refund.amount, refund.currency)}</strong></div>
+              <Link href={`/refunds/${encodeURIComponent(refund.id)}`}>Open refund details</Link>
             </section>
           )}
 
@@ -306,7 +307,18 @@ function ReservationDetailsContent() {
           <div className="policy-line"><span>Reference</span><strong>{booking.reference ?? 'Pending'}</strong></div>
           <div className="policy-line"><span>Rooms</span><strong>{booking.rooms.length}</strong></div>
           <div className="policy-line"><span>Guests</span><strong>{booking.rooms.reduce((sum, room) => sum + room.adults + room.childrenAges.length, 0)}</strong></div>
-          <div className="policy-line"><span>Payment</span><strong>{booking.status === 'pending_payment' ? 'Awaiting payment' : booking.status === 'confirmed' || booking.status === 'completed' ? 'Paid' : booking.status.replaceAll('_', ' ')}</strong></div>
+          <div className="policy-line">
+            <span>Payment</span>
+            <strong>
+              {booking.paymentId ? (
+                <Link href={`/payments/${encodeURIComponent(booking.paymentId)}`}>
+                  {booking.status === 'pending_payment' ? 'Awaiting payment' : booking.status === 'confirmed' || booking.status === 'completed' ? 'Paid' : booking.status.replaceAll('_', ' ')}
+                </Link>
+              ) : (
+                booking.status === 'pending_payment' ? 'Awaiting payment' : booking.status.replaceAll('_', ' ')
+              )}
+            </strong>
+          </div>
           <div className="price-breakdown">
             <div className="price-total"><span>Total</span><strong>{money(booking.totalAmount)}</strong></div>
           </div>
