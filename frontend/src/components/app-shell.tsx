@@ -10,6 +10,7 @@ import {
   useMemo,
   useState,
 } from 'react';
+import { NotificationBell } from '@/components/p4/notification-bell';
 import { api, ApiError, errorMessage } from '@/lib/api';
 import type { User } from '@/lib/hotel-types';
 import { CHANGE_PASSWORD_PATH, homeFor, ROLE } from '@/lib/roles';
@@ -135,6 +136,9 @@ function SiteHeader() {
             Find a stay
           </Link>
           <Link href="/flights">Find a flight</Link>
+          <Link href="/itineraries/explore">Explore trips</Link>
+          {user?.role === ROLE.USER && <Link href="/itineraries">My itineraries</Link>}
+          <Link href="/blog">Blog</Link>
           {user && (
             <Link href="/my-reservations">
               My reservations
@@ -148,6 +152,7 @@ function SiteHeader() {
             <span className="header-skeleton" aria-label="Checking session" />
           ) : user ? (
             <>
+              <NotificationBell />
               <Link className="header-greeting" href="/account">
                 Hello, {user.firstName}
               </Link>
@@ -180,15 +185,21 @@ function SiteHeader() {
         <nav className="mobile-nav" aria-label="Mobile navigation">
           <Link href="/hotels" onClick={() => setMenuOpen(false)}>Find a stay</Link>
           <Link href="/flights" onClick={() => setMenuOpen(false)}>Find a flight</Link>
+          <Link href="/itineraries/explore" onClick={() => setMenuOpen(false)}>Explore trips</Link>
+          <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
           {user ? (
             <>
               <Link href="/my-reservations" onClick={() => setMenuOpen(false)}>My reservations</Link>
+              {user.role === ROLE.USER && (
+                <Link href="/itineraries" onClick={() => setMenuOpen(false)}>My itineraries</Link>
+              )}
               <Link href="/flights/bookings" onClick={() => setMenuOpen(false)}>My flight bookings</Link>
               {user.role !== ROLE.USER && (
                 <Link href={homeFor({ role: user.role })} onClick={() => setMenuOpen(false)}>
                   {dashboardLabel(user.role)}
                 </Link>
               )}
+              <Link href="/notifications" onClick={() => setMenuOpen(false)}>Notifications</Link>
               <Link href="/account" onClick={() => setMenuOpen(false)}>My account</Link>
               <button onClick={handleSignOut}>Sign out</button>
             </>

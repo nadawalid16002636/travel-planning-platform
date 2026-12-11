@@ -129,7 +129,7 @@ describe('HotelBookingsService', () => {
     expect(payments.createPayment).toHaveBeenCalledWith(
       'hotel',
       expect.any(String),
-      5000,
+      500000, // 5000.00 USD in cents for Stripe
       'usd',
       expect.any(String),
     );

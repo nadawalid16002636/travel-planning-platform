@@ -11,6 +11,7 @@ import { isMongoId } from 'class-validator';
 import { Model, Types, type Connection } from 'mongoose';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PaymentsService } from '../payments/payments.service.js';
+import { toMinorUnits } from '../payments/money.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { assertOwner } from '../common/guards.js';
 import { JwtUser } from '../common/roles.js';
@@ -279,7 +280,7 @@ export class HotelBookingsService implements OnModuleInit {
       const payment = await this.payments.createPayment(
         'hotel',
         bookingId.toString(),
-        totalAmount,
+        toMinorUnits(totalAmount, bookingRooms[0].currency), // Stripe minor units
         bookingRooms[0].currency.toLowerCase(),
         user.sub,
       );

@@ -74,9 +74,17 @@ export class UploadsService {
     }
   }
 
-  /** Used by P5 when attaching/removing images on posts and activities. */
+  /**
+   * Used by P5 when attaching/removing images on posts and activities.
+   * Accepts the upload ObjectId or its stored filename: activities and posts keep only the image URL,
+   * so the frontend can identify an image by the filename at the end of that URL.
+   */
   async get(fileId: string): Promise<StoredFile & { purpose: UploadPurpose; entityId: string }> {
-    const record = await this.uploads.findById(fileId).exec();
+    const record = /^[a-f0-9]{24}$/i.test(fileId)
+      ? await this.uploads.findById(fileId).exec()
+      : /^[a-f0-9]{32}\.(jpg|png)$/.test(fileId)
+        ? await this.uploads.findOne({ filename: fileId }).exec()
+        : null;
     if (!record) throw new NotFoundException('File not found');
     return {
       id: String(record._id),
