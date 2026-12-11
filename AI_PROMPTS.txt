@@ -555,3 +555,21 @@ uploads instead of pasted URLs, pagination of the moderator flight list, server 
 policies page and the site styles. It also added the admin pages to create an airline or hotel, and fixed the
 backend rejecting our own upload URLs. I tested every moderator and admin flow live against our Atlas backend.
 =========================================================================================
+Date: 2026-12-11
+Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
+Tool: ChatGPT
+Related Requirement: P7 – Airline and Hotel Moderator Dashboard (airline profile, flight management, cabin management, passenger manifests, hotel profile, room management, availability and policies)
+Prompt summary:
+Help me implement my assigned P7 frontend work in the existing Travel Planning and Booking Platform. Inspect the existing NestJS backend and Next.js frontend structure, preserve teammate code, and guide me step by step through building the airline and hotel moderator dashboards. Implement airline profile editing, flight creation and editing, flight cancellation, cabin management, passenger manifest viewing and CSV export, hotel profile editing, room creation/editing/deletion, room availability blocking and unblocking, and hotel policy management. Use the existing API routes, role checks and provider ownership restrictions.
+How the output was used:
+Used ChatGPT guidance to implement the airline and hotel moderator frontend pages and forms in the existing Next.js application. Added the managed-airline flights endpoint and corresponding service method to support listing flights belonging to the authenticated airline moderator. Tested the moderator dashboards, profile updates, flight and cabin management, passenger manifest and CSV export, room management, availability blocking/unblocking, and hotel policies using the local application and demo moderator accounts. Reviewed the generated code and verified the relevant flows manually.
+=========================================================================================
+Date: 2026-12-11
+Student: Marwan Maged (P7 – Airline and Hotel Moderator Dashboard)
+Tool: ChatGPT
+Related Requirement: P7 – Integration, Git publication and AI documentation
+Prompt summary:
+Guide me through reviewing my Git changes, excluding unrelated local files, staging only my P7 implementation, creating a descriptive commit, pushing my feature branch to GitHub, and opening a pull request against main. Help me document the AI-assisted work in AI_PROMPTS.txt.
+How the output was used:
+Reviewed the Git status and diff, restored unrelated package-lock.json and AGENTS.md changes, excluded the local mongod-backup.cfg file, and staged the P7 backend and frontend changes. Created commit f453923 and pushed feature/P7-moderator-dashboard to GitHub. Opened a pull request against main for team review. The pull request is awaiting an approving review before merging.
+=========================================================================================
