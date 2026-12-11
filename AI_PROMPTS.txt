@@ -518,3 +518,15 @@ pages, Dynamic SSR for listing/search and the editor pages) and added likedByMe 
 reload. I tested it live against our Atlas backend (listing, search, tags, post, author, like, comment, draft
 privacy, login redirects) and deleted the test posts.
 =========================================================================================
+Date: 2026-12-11
+Student: Yassin (team lead)
+Tool: Claude
+Related Requirement: HTL-11..HTL-15, HTL-20, section 9 rendering, Milestone 2 README
+Prompt:
+check now whats remaining in the project to finish as the deadline is today
+How the output was used:
+Claude found that the frontend lockfile only worked on Windows and that the hotel pages loaded all data in the
+browser. It regenerated the lockfile for all platforms, server-rendered hotel search, my reservations and the
+home page, and rewrote the frontend README with setup, pages and the rendering strategy of every page. I
+tested hotel search, filters and my reservations live against our Atlas backend.
+=========================================================================================
