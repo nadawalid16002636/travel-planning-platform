@@ -497,3 +497,15 @@ Merged develop into the blog branch (kept the Blog link next to the new itinerar
 the browser against the running API, fixed the flights/itinerary list shape bug on a separate branch, and wrote
 docs/qa/FRONTEND_WALKTHROUGH.md with the results and what could not be checked yet.
 ================================================
+Date: 2026-12-11
+Student: Yassin (team lead)
+Tool: Claude
+Related Requirement: BLG-02, BLG-03, BLG-06, BLG-12, section 9 rendering (P6 blog)
+Prompt:
+lets finish all left for hamza first as marwan is working on his part
+How the output was used:
+Claude changed the blog pages to the rendering strategies in section 9 (ISR for published posts and author
+pages, Dynamic SSR for listing/search and the editor pages) and added likedByMe so the like button survives a
+reload. I tested it live against our Atlas backend (listing, search, tags, post, author, like, comment, draft
+privacy, login redirects) and deleted the test posts.
+=========================================================================================
