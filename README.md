@@ -22,19 +22,21 @@ npm run start:dev
 
 ## Frontend (Milestone 2)
 
-The Next.js app is in `frontend/`. Start the backend first, then configure the
-public API URL and Stripe test publishable key:
+The Next.js app is in `frontend/`. Start the backend first, then in a second terminal:
 
 ```bash
 cd frontend
 npm ci
-cp .env.example .env.local
+cp .env.example .env.local      # BACKEND_API_URL and the Stripe test publishable key
 npm run dev -- --port 3001
 ```
 
-The backend's `FRONTEND_URL` should be `http://localhost:3001` for cookie-based
-sessions. Never put Stripe secret keys or database credentials in frontend
-configuration. See [frontend setup and P3 routes](frontend/README.md).
+Open http://localhost:3001. The browser only talks to the frontend; `/api/*` is forwarded to the backend,
+so sessions use the backend's httpOnly cookies. Pages by role, the rendering strategy of each page and
+why, and the demo accounts are in [frontend/README.md](frontend/README.md).
+
+For card payments run `stripe listen --forward-to localhost:3000/api/payments/webhook` and put the printed
+`whsec_...` secret in `STRIPE_WEBHOOK_SECRET`; bookings are confirmed by the webhook only.
 
 ### Environment variables (`backend/.env`)
 
