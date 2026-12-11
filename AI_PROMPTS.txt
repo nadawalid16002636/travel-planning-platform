@@ -483,3 +483,17 @@ project's TypeScript and ESLint configs, then tested each page in the browser ag
 @test.local account (create, draft, publish, search, like, comment, attach itinerary, image upload, guest view),
 and deleted the test content afterwards.
 ================================================
+
+================================================
+Date: 2026-12-11
+Student: Hamza (P6, QA and documentation)
+Tool: Claude
+Related Requirement: Milestone 2 final walkthrough, GEN-05, BLG-01..BLG-13
+Prompt:
+Bring the blog branch up to date with develop, then walk through the website as guest, traveler, moderator and
+admin, and fix or report anything broken.
+How the output was used:
+Merged develop into the blog branch (kept the Blog link next to the new itinerary links), ran the walkthrough in
+the browser against the running API, fixed the flights/itinerary list shape bug on a separate branch, and wrote
+docs/qa/FRONTEND_WALKTHROUGH.md with the results and what could not be checked yet.
+================================================
