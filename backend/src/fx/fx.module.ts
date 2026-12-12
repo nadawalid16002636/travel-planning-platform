@@ -1,3 +1,4 @@
+import { FxController } from './fx.controller.js';
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { FxRateCache, FxRateCacheSchema } from './fx-rate-cache.schema.js';
@@ -11,7 +12,7 @@ import { FxScheduler } from './fx.scheduler.js';
       { name: FxRateCache.name, schema: FxRateCacheSchema },
     ]),
   ],
-  controllers: [],
+  controllers: [FxController],
   providers: [FxRatesApiClient, FxService, FxScheduler],
   exports: [FxRatesApiClient, FxService],
 })
