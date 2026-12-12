@@ -92,7 +92,10 @@ class Client {
       /* not JSON */
     }
     if (!res.ok && !okStatuses.includes(res.status)) {
-      const msg = typeof data === 'object' && data ? JSON.stringify(data.message ?? data) : String(data).slice(0, 300);
+      const msg =
+        typeof data === 'object' && data
+          ? JSON.stringify(data.message ?? data) + (data.errors ? ` ${JSON.stringify(data.errors)}` : '')
+          : String(data).slice(0, 300);
       throw new Error(`[${this.label}] ${method} ${p} → ${res.status} ${msg}`);
     }
     return okStatuses.includes(res.status) ? { __status: res.status, ...(typeof data === 'object' ? data : {}) } : data;
@@ -363,8 +366,8 @@ async function seed() {
 
   step('Flights: F1–F11');
   const cabins = (eco: number, bus: number) => [
-    { cabinClass: 'economy', capacity: eco, priceMinor: 100_000, currency: 'EGP' },
-    ...(bus ? [{ cabinClass: 'business', capacity: bus, priceMinor: 200_000, currency: 'EGP' }] : []),
+    { cabinClass: 'economy', capacity: eco, priceMinor: 100_000, currency: 'EGP', freeBags: 1, maxWeightKgPerBag: 23 },
+    ...(bus ? [{ cabinClass: 'business', capacity: bus, priceMinor: 200_000, currency: 'EGP', freeBags: 1, maxWeightKgPerBag: 23 }] : []),
   ];
   const flight = async (mod: Client, airlineId: string, flightNumber: string, from: string, to: string, dep: string, arr: string, cab = cabins(30, 8)) =>
     idOf(await mod.post('/flights', { flightNumber, airlineId, departureAirport: from, arrivalAirport: to, departureAt: dep, arrivalAt: arr, cabins: cab }));
@@ -465,7 +468,8 @@ async function seed() {
 
   const room = async (cl: Client, hotelId: string, name: string, pricePerNight: number, from: number, to: number, blocked: string[] = []) => {
     const id = idOf(await cl.post(`/hotels/${hotelId}/rooms`, { name, type: 'double', bedCount: 1, maxOccupancy: 2, pricePerNight, currency: 'EGP', amenities: ['wifi', 'tv'] }));
-    await cl.post(`/hotels/${hotelId}/rooms/${id}/availability`, { availabilityRanges: [{ startDate: day(from), endDate: day(to) }], ...(blocked.length ? { blockedDates: blocked } : {}) });
+    // PATCH sets ranges and blocks; POST only blocks dates
+    await cl.patch(`/hotels/${hotelId}/rooms/${id}/availability`, { availabilityRanges: [{ startDate: day(from), endDate: day(to) }], ...(blocked.length ? { blockedDates: blocked } : {}) });
     return id;
   };
   const r5Blocked = [5, 6, 7, 8].map(day);
