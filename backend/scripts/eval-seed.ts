@@ -541,6 +541,13 @@ async function seed() {
   ];
   const ratings = [5, 4, 5, 4, 3, 5, 4, 4, 5, 3, 4];
   for (const [i, who] of reviewers.entries()) await c[who].post(`/hotel-bookings/${reviewStays[i]}/review`, { rating: ratings[i], comment: comments[i] });
+  // RV1: each review is dated the day after its stay's check-out, so the 11 reviews show different dates
+  for (const r of await col('reviews').find({ hotelId: oid(x.H1) }).toArray()) {
+    const stay = await col('hotelbookings').findOne({ _id: r.bookingId }, { projection: { checkOut: 1 } });
+    if (!stay?.checkOut) continue;
+    const at = new Date(stay.checkOut.getTime() + dayMs);
+    await col('reviews').updateOne({ _id: r._id }, { $set: { createdAt: at, updatedAt: at } });
+  }
   const pi3 = await stripe.paymentIntents.retrieve(hb3.paymentId);
   if (pi3.status !== 'canceled') await stripe.paymentIntents.cancel(hb3.paymentId).catch(() => undefined);
   log('  HB2 HB4 HB5 Confirmed; HB6 Cancelled (refund); HB3 Expired; HB1 Completed (no review); 11 reviews on H1 incl. U5');
