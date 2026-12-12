@@ -22,7 +22,10 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "seed": "nest build && node dist/seed",
     "seed:demo": "nest build && node dist/seed-demo",
-    "cleanup:test": "node --env-file=.env scripts/cleanup-test-data.ts"
+    "cleanup:test": "node --env-file=.env scripts/cleanup-test-data.ts",
+    "seed:eval": "node --env-file=.env scripts/eval-seed.ts",
+    "eval:reapply": "node --env-file=.env scripts/eval-seed.ts --reapply",
+    "eval:reset": "node --env-file=.env scripts/eval-seed.ts --reset-only"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

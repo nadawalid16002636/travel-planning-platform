@@ -32,7 +32,12 @@ export class FxRatesApiClient {
       throw new ServiceUnavailableException('FX provider is not configured');
     }
 
-    const url = new URL(FXRATES_API_LATEST_URL);
+    // ITN-S05 failure test: FXRATES_API_URL can point at an unreachable address
+    // (e.g. http://127.0.0.1:9/latest) to show the cached-rates fallback. Defaults to the real provider.
+    const override = this.config.get<string>('FXRATES_API_URL');
+    const url = new URL(
+      typeof override === 'string' && /^https?:\/\//i.test(override.trim()) ? override.trim() : FXRATES_API_LATEST_URL,
+    );
     url.searchParams.set('api_key', apiKey.trim());
     url.searchParams.set('base', FXRATES_API_BASE_CURRENCY);
     url.searchParams.set('resolution', '1d');

@@ -120,6 +120,15 @@ Lists are paginated like every other list (GEN-05): `?page=1&limit=10` returns `
 
 ## Test data
 
+### Final evaluation data
+
+`npm run seed:eval -- --date=YYYY-MM-DD` (in `backend/`) builds every row of the evaluation Seed List for that
+evaluation day: accounts, airlines/flights, hotels/rooms, bookings paid with real Stripe test payments, reviews,
+itineraries, blog posts, reports and notifications. It needs the API running, `stripe listen` forwarding to
+`/api/payments/webhook`, and `PLATFORM_CURRENCY=EGP`. Add `--reset` to rebuild it after the evaluation.
+`npm run eval:reapply` re-creates the short-lived rows (U4 lock, HOLD-F5) right before the slot.
+The generated account list is `docs/evaluation/EVALUATION_ACCOUNTS.md`; test images are in `docs/evaluation/test-files/`.
+
 `npm run cleanup:test` (in `backend/`) lists the accounts whose email ends with `@test.local`, plus their
 sessions. `npm run cleanup:test -- --apply` deletes them. Use `@test.local` emails when you test in Swagger.
 
